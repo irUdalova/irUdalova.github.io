@@ -1,0 +1,60 @@
+import { useState } from "react";
+import { cn } from "../lib/utils";
+import { Button } from "./Button";
+import { Icon } from "./Icon";
+
+const navigation = [
+  { name: "Projects", href: "#projects" },
+  { name: "Skills", href: "#skills" },
+  { name: "About", href: "#about" },
+];
+
+export function Header() {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+
+  return (
+    <header className="border-border bg-background/80 sticky top-0 z-10 border-b backdrop-blur">
+      {/* flex-wrap: on mobile the nav takes the full width and wraps onto its own row */}
+      <div className="mx-auto flex max-w-4xl flex-wrap items-center justify-between px-6 py-4">
+        <a href="/" className="text-sm font-semibold tracking-tight">
+          Iryna Udalova
+        </a>
+
+        <Button
+          variant="secondary"
+          className="size-10 p-0 md:hidden"
+          aria-label={isMenuOpen ? "Close menu" : "Open menu"}
+          aria-expanded={isMenuOpen}
+          aria-controls="main-navigation"
+          onClick={() => setIsMenuOpen((open) => !open)}
+        >
+          <Icon name={isMenuOpen ? "close" : "menu"} size="24" />
+        </Button>
+
+        {/* One list for both layouts: CSS decides how it looks, the toggle only shows/hides it on mobile */}
+        <nav
+          id="main-navigation"
+          aria-label="Main"
+          className={cn(
+            "w-full md:block md:w-auto",
+            isMenuOpen ? "block" : "hidden",
+          )}
+        >
+          <ul className="text-muted-foreground flex flex-col gap-4 pt-4 text-sm font-medium md:flex-row md:gap-6 md:pt-0">
+            {navigation.map((item) => (
+              <li key={item.href}>
+                <a
+                  href={item.href}
+                  className="hover:text-foreground transition-colors"
+                  onClick={() => setIsMenuOpen(false)}
+                >
+                  {item.name}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+    </header>
+  );
+}

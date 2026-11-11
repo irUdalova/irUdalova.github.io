@@ -1,1 +1,63 @@
 @import "tailwindcss";
+
+/*
+  Color tokens describe a ROLE, not a color.
+  Both themes define the same roles; only the values change.
+  Every surface is paired with the text color meant to sit on it.
+*/
+
+/* Light theme */
+:root {
+  color-scheme: light dark;
+
+  --background: #fcfcfa; /* page surface */
+  --foreground: #1e1f22; /* main text on background */
+  --muted-foreground: #66696e; /* secondary text: descriptions, captions */
+
+  --primary: #1e1f22; /* filled button surface */
+  --primary-foreground: #fcfcfa; /* text on a primary surface */
+
+  --secondary: #f0f2f4; /* subtle surface: hover, tags; text stays foreground */
+
+  --border: #dcdee1;
+  --accent: #1f74bf; /* small highlights: eyebrow text, links */
+}
+
+/* Dark theme */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #1e1f22;
+    --foreground: #fcfcfa;
+    --muted-foreground: #b0b3b8;
+
+    --primary: #fcfcfa;
+    --primary-foreground: #1e1f22;
+
+    --secondary: #2a2c30; /* one step lighter than background, same "dark" end */
+
+    --border: #404348;
+    --accent: #6da8df;
+  }
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted-foreground: var(--muted-foreground);
+
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+
+  --color-secondary: var(--secondary);
+
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+
+  --font-sans: "Inter", system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+}
