@@ -61,3 +61,14 @@
     @apply bg-background text-foreground font-sans antialiased;
   }
 }
+
+/*
+  Page content column: one max width and one side padding for every section.
+  Sections stay full width (borders and backgrounds span the whole screen)
+  and wrap their content in an element with this class.
+*/
+@utility content {
+  margin-inline: auto;
+  max-width: var(--container-5xl);
+  padding-inline: --spacing(6);
+}

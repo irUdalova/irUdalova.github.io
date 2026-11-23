@@ -1,12 +1,12 @@
 import { useState } from "react";
 import { cn } from "../lib/utils";
+import { CloseIcon, MenuIcon } from "../lib/icons";
 import { Button } from "./Button";
-import { Icon } from "./Icon";
 
 const navigation = [
   { name: "Projects", href: "#projects" },
-  { name: "Skills", href: "#skills" },
   { name: "About", href: "#about" },
+  { name: "Contact", href: "#contact" },
 ];
 
 export function Header() {
@@ -15,7 +15,7 @@ export function Header() {
   return (
     <header className="border-border bg-background/80 sticky top-0 z-10 border-b backdrop-blur">
       {/* flex-wrap: on mobile the nav takes the full width and wraps onto its own row */}
-      <div className="mx-auto flex max-w-4xl flex-wrap items-center justify-between px-6 py-4">
+      <div className="content flex flex-wrap items-center justify-between py-4">
         <a href="/" className="text-sm font-semibold tracking-tight">
           Iryna Udalova
         </a>
@@ -28,7 +28,11 @@ export function Header() {
           aria-controls="main-navigation"
           onClick={() => setIsMenuOpen((open) => !open)}
         >
-          <Icon name={isMenuOpen ? "close" : "menu"} size="24" />
+          {isMenuOpen ? (
+            <CloseIcon className="size-6" />
+          ) : (
+            <MenuIcon className="size-6" />
+          )}
         </Button>
 
         {/* One list for both layouts: CSS decides how it looks, the toggle only shows/hides it on mobile */}
