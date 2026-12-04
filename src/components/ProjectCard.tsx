@@ -1,5 +1,5 @@
 import type { Project } from "../data/projects";
-import { ExternalLinkIcon, GitHubIcon } from "../lib/icons";
+import { ExternalLinkIcon, GitHubIcon, TestsIcon } from "../lib/icons";
 import { ButtonLink } from "./ButtonLink";
 
 type ProjectCardProps = {
@@ -7,7 +7,8 @@ type ProjectCardProps = {
 };
 
 export function ProjectCard({ project }: ProjectCardProps) {
-  const { title, description, tools, img, githubUrl, demoUrl } = project;
+  const { title, description, tools, img, githubUrl, demoUrl, testsUrl } =
+    project;
 
   return (
     <article className="grid items-start gap-8 md:grid-cols-2 md:gap-12">
@@ -43,6 +44,18 @@ export function ProjectCard({ project }: ProjectCardProps) {
             <GitHubIcon className="size-4" />
             GitHub
           </ButtonLink>
+          {/* Optional: only projects with a test suite have testsUrl */}
+          {testsUrl && (
+            <ButtonLink
+              variant="soft"
+              href={testsUrl}
+              target="_blank"
+              rel="noreferrer"
+            >
+              <TestsIcon className="size-4" />
+              Tests
+            </ButtonLink>
+          )}
         </div>
       </div>
 

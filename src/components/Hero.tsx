@@ -8,14 +8,11 @@ export function Hero() {
           Junior Frontend Developer
         </p>
         <h1 className="max-w-3xl text-4xl leading-tight font-semibold tracking-tight text-balance md:text-5xl">
-          Hi, I&apos;m Iryna Udalova. <br />I build clean, accessible web
-          interfaces.
+          Hi, I'm Iryna Udalova.
         </h1>
         <p className="text-muted-foreground mt-6 max-w-2xl text-lg leading-relaxed text-pretty">
-          I focus on writing readable, maintainable code with React and
-          TypeScript. I care about the small details that make a product feel
-          fast, usable, and reliable. Currently looking for my next frontend
-          role.
+          I'm motivated by building structured projects with React and
+          TypeScript that are useful and meaningful, even if they are small.
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
           <ButtonLink variant="primary" href="#projects">

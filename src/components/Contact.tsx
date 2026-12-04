@@ -8,12 +8,11 @@ type ContactLink = {
   Icon: ComponentType<SVGProps<SVGSVGElement>>;
 };
 
-// TODO: replace the email and LinkedIn placeholders with real ones
 const contacts: ContactLink[] = [
   {
     label: "Email",
-    value: "hello@example.com",
-    href: "mailto:hello@example.com",
+    value: "irinabondarenko.mail@gmail.com",
+    href: "mailto:irinabondarenko.mail@gmail.com",
     Icon: MailIcon,
   },
   {
@@ -24,8 +23,8 @@ const contacts: ContactLink[] = [
   },
   {
     label: "LinkedIn",
-    value: "linkedin.com/in/username",
-    href: "https://www.linkedin.com/in/username",
+    value: "linkedin.com/in/iryna-udalova",
+    href: "https://www.linkedin.com/in/iryna-udalova/",
     Icon: LinkedInIcon,
   },
 ];

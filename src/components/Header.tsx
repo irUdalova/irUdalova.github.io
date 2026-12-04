@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { cn } from "../lib/utils";
-import { CloseIcon, MenuIcon } from "../lib/icons";
+import { CloseIcon, LogoIcon, MenuIcon } from "../lib/icons";
 import { Button } from "./Button";
 
 const navigation = [
@@ -14,10 +14,14 @@ export function Header() {
 
   return (
     <header className="border-border bg-background/80 sticky top-0 z-10 border-b backdrop-blur">
-      {/* flex-wrap: on mobile the nav takes the full width and wraps onto its own row */}
       <div className="content flex flex-wrap items-center justify-between py-4">
-        <a href="/" className="text-sm font-semibold tracking-tight">
-          Iryna Udalova
+        <a
+          href="/"
+          className="flex items-center gap-2 text-sm font-semibold tracking-tight"
+        >
+          {/* Decorative (aria-hidden by default): the name next to it is the link text */}
+          <LogoIcon className="h-6 w-3.5" />
+          <span>Iryna Udalova</span>
         </a>
 
         <Button

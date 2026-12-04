@@ -1,4 +1,5 @@
-import placeholderImg from "../assets/projects/placeholder.svg";
+import recipesAppImg from "../assets/projects/ra-screen.webp";
+import beholdawordImg from "../assets/projects/baw-screen.webp";
 
 export type Project = {
   title: string;
@@ -7,34 +8,41 @@ export type Project = {
   img: string;
   githubUrl: string;
   demoUrl: string;
+  testsUrl?: string;
 };
 
 export const projects: Project[] = [
   {
-    title: "TaskFlow",
+    title: "Recipes App",
     description:
-      "A task management application that helps users organize daily activities, track progress, and manage priorities.",
-    tools: ["React", "TypeScript", "Tailwind CSS"],
-    img: placeholderImg,
-    githubUrl: "https://github.com/example/taskflow",
-    demoUrl: "https://example.com/taskflow",
+      "A single-page application for exploring recipes, filtering them by category, and saving favourites locally.",
+    tools: [
+      "React",
+      "TypeScript",
+      "TanStack Query",
+      "TanStack Router",
+      "Tailwind CSS",
+    ],
+    img: recipesAppImg,
+    githubUrl: "https://github.com/irUdalova/recipes-app",
+    demoUrl: "https://recipes-app-demo.netlify.app",
   },
   {
-    title: "WeatherNow",
+    title: "Behold a Word",
     description:
-      "A responsive weather application displaying current weather conditions and forecasts for different locations.",
-    tools: ["React", "JavaScript", "CSS3", "REST API"],
-    img: placeholderImg,
-    githubUrl: "https://github.com/example/weathernow",
-    demoUrl: "https://example.com/weathernow",
-  },
-  {
-    title: "BookShelf",
-    description:
-      "A book collection application where users can browse books, save their favorites, and manage their reading lists.",
-    tools: ["React", "TypeScript", "Redux", "SCSS"],
-    img: placeholderImg,
-    githubUrl: "https://github.com/example/bookshelf",
-    demoUrl: "https://example.com/bookshelf",
+      "A platform for collecting everyday words you won't find in dictionaries. An MVP built with PHP and MySQL.",
+    tools: [
+      "PHP",
+      "MySQL",
+      "JavaScript",
+      "HTML",
+      "CSS",
+      "Playwright",
+      "pytest",
+    ],
+    img: beholdawordImg,
+    githubUrl: "https://github.com/irUdalova/behold-a-word",
+    demoUrl: "http://beholdaword.atwebpages.com",
+    testsUrl: "https://github.com/irUdalova/behold-a-word-playwright-tests",
   },
 ];

@@ -17,7 +17,7 @@ export function Projects() {
             Projects
           </h2>
           <p className="text-muted-foreground mt-3 leading-relaxed text-pretty">
-            A selection of things I&apos;ve built while learning and practicing
+            A selection of things I've built while learning and practicing
             frontend development.
           </p>
         </div>
